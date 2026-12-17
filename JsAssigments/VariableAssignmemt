@@ -1,0 +1,408 @@
+
+// ==================================================
+// ASSIGNMENTS ON VARIABLES
+// ==================================================
+
+
+// ==================================================
+// PART 1: PREDICT THE OUTPUT
+// ==================================================
+
+
+// --------------------------------------------------
+// Q1. Redeclaring a variable using var
+// --------------------------------------------------
+
+var a = 10;
+var a = 20;
+
+console.log(a); // Output: 20
+
+// Explanation:
+// var allows redeclaration of the same variable.
+// The second assignment updates the value of a to 20.
+// Therefore, the output is 20.
+
+
+// --------------------------------------------------
+// Q2. Reassigning a variable using let
+// --------------------------------------------------
+
+let b = 10;
+b = 20;
+
+console.log(b); // Output: 20
+
+// Explanation:
+// let allows reassignment of an existing variable.
+// The value of b is updated from 10 to 20.
+// No error occurs.
+
+
+// --------------------------------------------------
+// Q3. Reassigning a variable using const
+// --------------------------------------------------
+
+const c = 10;
+
+// c = 20; // TypeError: Assignment to constant variable.
+
+console.log(c); // Output: 10
+
+// Explanation:
+// const does not allow reassignment.
+// The assignment c = 20 would produce a TypeError.
+// It is commented out here so the program can execute.
+// The original value of c remains 10.
+
+
+// --------------------------------------------------
+// Q4. Accessing a var variable before declaration
+// --------------------------------------------------
+
+console.log(d); // Output: undefined
+
+var d = 100;
+
+// Explanation:
+// var variables are hoisted and initialized with undefined.
+// Therefore, accessing d before its declaration
+// does not produce an error.
+// The value is undefined at that point.
+
+
+// --------------------------------------------------
+// Q5. Accessing a let variable before declaration
+// --------------------------------------------------
+
+// console.log(e); // ReferenceError: Cannot access 'e' before initialization
+
+let e = 100;
+
+console.log(e); // Output: 100
+
+// Explanation:
+// let variables are hoisted but are not initialized.
+// Accessing them before declaration results in a
+// ReferenceError due to the Temporal Dead Zone (TDZ).
+// After initialization, the variable can be accessed.
+
+
+// --------------------------------------------------
+// Q6. var inside a block
+// --------------------------------------------------
+
+var x = 10;
+
+if (true) {
+    var x = 20;
+}
+
+console.log(x); // Output: 20
+
+// Explanation:
+// var is function-scoped, not block-scoped.
+// Therefore, declaring x inside the if block
+// refers to the same variable.
+// Its value is updated to 20.
+
+
+// --------------------------------------------------
+// Q7. let inside a block
+// --------------------------------------------------
+
+let y = 10;
+
+if (true) {
+    let y = 20;
+    console.log(y); // Output: 20
+}
+
+console.log(y); // Output: 10
+
+// Explanation:
+// let is block-scoped.
+// The y declared inside the if block is a separate variable.
+// It does not affect the outer y.
+// Inside the block, the output is 20.
+// Outside the block, the output is 10.
+
+
+// --------------------------------------------------
+// Q8. Modifying an object declared using const
+// --------------------------------------------------
+
+const user = {
+    name: "Priyanka"
+};
+
+user.name = "Neha";
+
+console.log(user.name); // Output: Neha
+
+// Explanation:
+// const prevents reassignment of the variable itself.
+// However, it allows modification of object properties.
+// Therefore, the name property can be updated to Neha.
+// No error occurs.
+
+
+// ==================================================
+// PART 2: UNDERSTAND VARIABLE SCOPE
+// ==================================================
+
+
+// --------------------------------------------------
+// Q9. Identify the scope of each variable
+// --------------------------------------------------
+
+var a1 = 10;
+let b1 = 20;
+const c1 = 30;
+
+function display() {
+    var d1 = 40;
+    let e1 = 50;
+    const f1 = 60;
+
+    console.log(d1); // Output: 40
+    console.log(e1); // Output: 50
+    console.log(f1); // Output: 60
+}
+
+display();
+
+// Explanation:
+
+// Global / Top-level scope:
+// a1, b1, c1
+
+// Function scope:
+// d1 (declared using var inside the function)
+
+// Block scope:
+// e1 and f1 (declared using let and const inside the function block)
+
+
+// --------------------------------------------------
+// Q10. Variable Shadowing
+// --------------------------------------------------
+
+let a2 = 100;
+
+function test() {
+    let a2 = 200;
+    console.log(a2); // Output: 200
+}
+
+test();
+
+console.log(a2); // Output: 100
+
+// Explanation:
+// Variable shadowing occurs when a variable declared
+// inside an inner scope has the same name as a variable
+// declared in an outer scope.
+
+// The inner variable hides the outer variable
+// within its own scope.
+
+// Inside the function, a2 is 200.
+// Outside the function, a2 is 100.
+
+
+// --------------------------------------------------
+// Q11. Accessing variables outside a block
+// --------------------------------------------------
+
+function demo() {
+    if (true) {
+        var a3 = 10;
+        let b3 = 20;
+        const c3 = 30;
+    }
+
+    console.log(a3); // Output: 10
+
+    // console.log(b3); // ReferenceError: b3 is not defined
+    // console.log(c3); // ReferenceError: c3 is not defined
+}
+
+demo();
+
+// Explanation:
+// var is function-scoped, so a3 can be accessed
+// outside the if block but inside the function.
+
+// let and const are block-scoped.
+// Therefore, b3 and c3 cannot be accessed
+// outside the if block.
+
+// Successfully executed:
+// console.log(a3);
+
+// Produces ReferenceError:
+// console.log(b3);
+// console.log(c3);
+
+// Note:
+// The error-producing statements are commented out
+// so that the remaining program can execute.
+
+
+// --------------------------------------------------
+// Q12. Scope in Nested Functions
+// --------------------------------------------------
+
+var x1 = 10;
+
+function outer() {
+    var y1 = 20;
+
+    function inner() {
+        var z1 = 30;
+
+        console.log(x1); // Output: 10
+        console.log(y1); // Output: 20
+        console.log(z1); // Output: 30
+    }
+
+    inner();
+}
+
+outer();
+
+// Explanation:
+// JavaScript uses lexical scope.
+// An inner function can access variables declared
+// in its own scope and all its outer scopes.
+
+// x1 belongs to the outer/global scope.
+// y1 belongs to the outer function.
+// z1 belongs to the inner function.
+
+// Therefore, all three variables can be accessed
+// inside the inner function.
+
+
+// ==================================================
+// PART 3: FIND THE ERROR
+// ==================================================
+
+
+// --------------------------------------------------
+// Q13. Redeclaring a let variable
+// --------------------------------------------------
+
+// Original code (contains an error):
+
+// let a = 10;
+// let a = 20;
+// console.log(a);
+
+// Error: SyntaxError: Identifier 'a' has already been declared.
+
+// Corrected code:
+
+let q13 = 10;
+q13 = 20;
+
+console.log(q13); // Output: 20
+
+// Explanation:
+// let does not allow redeclaration of the same variable
+// within the same scope.
+// However, it allows reassignment.
+// Therefore, we use q13 = 20 instead of declaring let again.
+
+
+// --------------------------------------------------
+// Q14. Declaring const without initialization
+// --------------------------------------------------
+
+// Original code (contains an error):
+
+// const name;
+// name = "Priyanka";
+// console.log(name);
+
+// Error: SyntaxError: Missing initializer in const declaration.
+
+// Corrected code:
+
+const studentName = "Priyanka";
+
+console.log(studentName); // Output: Priyanka
+
+// Explanation:
+// const variables must be initialized during declaration.
+// We cannot declare a const variable without assigning a value.
+// Therefore, the value must be assigned at the time of declaration.
+
+
+// --------------------------------------------------
+// Q15. Accessing a block-scoped variable outside its scope
+// --------------------------------------------------
+
+{
+    const age = 30;
+}
+
+// console.log(age); // ReferenceError: age is not defined
+
+// Corrected code:
+
+{
+    const correctedAge = 30;
+    console.log(correctedAge); // Output: 30
+}
+
+// Explanation:
+// const is block-scoped.
+// The variable age is accessible only inside the block
+// where it is declared.
+// Accessing it outside the block produces a ReferenceError.
+// Therefore, we access the variable inside its block.
+
+
+// --------------------------------------------------
+// Q16. Redeclaring var and let with the same name
+// --------------------------------------------------
+
+// Original code (contains an error):
+
+// var x = 10;
+//
+// function test() {
+//     let x = 20;
+//     var x = 30;
+// }
+//
+// test();
+
+// Error: SyntaxError: Identifier 'x' has already been declared.
+
+// Corrected code:
+
+var x2 = 10;
+
+function testCorrected() {
+    let x2 = 20;
+    x2 = 30;
+
+    console.log(x2); // Output: 30
+}
+
+testCorrected();
+
+// Explanation:
+// Inside the same function scope, let and var cannot
+// declare variables with the same name.
+// The original code produces a SyntaxError.
+// We can correct it by using the same let variable
+// and reassigning its value instead of declaring var again.
+
+
+// ==================================================
+// END OF ASSIGNMENTS
+// ==================================================
